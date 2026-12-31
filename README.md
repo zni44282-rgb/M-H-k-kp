@@ -1,16 +1,19 @@
-# KP Astrology (Protected Offline PWA for GitHub Pages)
+# KP Astrology (GitHub Pages Web Version v2)
 
-- မူရင်း တွက်ချက်မှုနှင့် ပြသမှုဖိုင်များအားလုံးကို **100% မထိခိုက်ဘဲ** Encrypt + Compress လုပ်၍ `app.bin` တစ်ဖိုင်တည်းအဖြစ် ထည့်သွင်းထားပါသည်။
-- Public GitHub Repository ပေါ်တွင် တင်ထားသော်လည်း အခြားသူများ ကုဒ်အစစ်ကို တိုက်ရိုက်ဖတ်ရှု၍ မရပါ။
-- ပထမတစ်ကြိမ် ဝင်ရောက်လိုက်သည်နှင့် Service Worker (`sw.js`) မှ ဖိုင်အားလုံးကို အလိုအလျောက် Cache သိမ်းဆည်းပေးပြီး **App Install** ခလုတ်/ဘား ပေါ်လာမည်ဖြစ်ကာ Install တင်ပြီးနောက် **100% Offline** အသုံးပြုနိုင်ပါမည်။
+Sketchware Pro Android WebView ဗားရှင်း၏ မူရင်းတွက်ချက်မှု၊ UI နှင့် PDF ထုတ်ယူမှုစနစ်အားလုံးကို **100% မထိခိုက်ဘဲ** GitHub Pages တွင် တိုက်ရိုက်တင်သုံးနိုင်ရန် ပြင်ဆင်ထားသော ဖိုင်တွဲဖြစ်ပါသည်။
 
-## GitHub တွင် တင်နည်း
+## ပါဝင်သော ဖိုင်များ
 
-1. GitHub တွင် **Public Repository** အသစ်တစ်ခု ဖန်တီးပါ။
-2. ဤ ZIP ဖိုင်ကို ဖြည်ပြီး အထဲရှိ ဖိုင် ၈ ဖိုင်လုံး (`index.html`, `app.bin`, `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png`, `.nojekyll`, `README.md`) ကို Repository root ထဲသို့ Upload တင်ပါ။
-   - *(ရွေးချယ်ရန်)* ဖောင့်ဖိုင်များ (`font1.ttf` မှ `font6.ttf`) ရှိပါက တစ်ပါတည်း ထည့်တင်နိုင်ပါသည်။ `sw.js` က အလိုအလျောက် Offline Cache သိမ်းပေးပါမည်။
-3. Repository ၏ **Settings → Pages** သို့ သွားပါ။
-4. **Source**: `Deploy from a branch` → **Branch**: `main` (`/ (root)`) ရွေးပြီး **Save** နှိပ်ပါ။
-5. ၁-၂ မိနစ်အတွင်း ရရှိလာသော `https://<username>.github.io/<repo-name>/` လင့်ခ်ကို ဖုန်း Chrome / Safari ဖြင့် ဖွင့်ပါ။
-   - **Android Chrome**: အောက်ခြေတွင် **"⬇️ Install"** ဘား အလိုအလျောက် ပေါ်လာမည်။ နှိပ်လိုက်သည်နှင့် Home Screen ပေါ်တွင် App အဖြစ် တင်သွားပြီး အင်တာနက်ပိတ်ထားလည်း 100% အသုံးပြုနိုင်ပါမည်။
-   - **iPhone / iPad Safari**: Share (↑) → **Add to Home Screen** နှိပ်၍ Offline App အဖြစ် ထည့်သွင်းနိုင်ပါသည်။
+- `index.html` — GitHub Pages ပင်မစာမျက်နှာ (`kp-web-bridge.js`, `mhkng-table.js`, `kp-dark-fix.css` ချိတ်ဆက်ထားသည်)
+- `kp-web-bridge.js` — Android WebView `MHKAndroid` (PDF Export) နှင့် `KP` (JSON Export/Import, GPS Location, External Links) Bridge နှစ်ခုလုံးကို Browser တွင် 100% တစ်ပုံစံတည်း အလုပ်လုပ်စေသော ဖိုင်
+- `kp-dark-fix.css` — Dark Mode ပြောင်းသည့်အခါ Ayanamsa Calculator အဖြေကွက်၊ About/Contact Popup၊ မဟာဘုတ်၊ KP တိုင်ထောင်နှင့် ဂြိုဟ်သွားပြက္ခဒိန်တို့တွင် စာသားမပျောက်စေရန် ပြင်ဆင်ချက် (Light Mode နှင့် မူရင်း Layout ကို မထိပါ)
+- `mhkng-table.js` — `mhkng.table` ကို GitHub Pages MIME type မှန်ကန်စေရန် `.js` အဖြစ် ပြောင်းထားသော ဖိုင်
+- `mhkng.js`, `kp-places.js`, `kp-cal.js`, `kp-ui.js`, `kp-ui.css`, `style20.css`, `html2canvas.min.js` — 100% မူရင်းအတိုင်း ထားရှိသော ဖိုင်များ
+- `.nojekyll` — GitHub Pages တွင် static ဖိုင်များကို တိုက်ရိုက်ဖွင့်စေရန်
+
+## GitHub Pages တွင် တင်နည်း
+
+1. ZIP ဖိုင်ကို ဖြည်ပြီး အထဲရှိ ဖိုင်အားလုံးကို GitHub Public Repository ၏ root ထဲသို့ Upload တင်ပါ။
+   - *(ရွေးချယ်ရန်)* Sketchware Pro `assets` ဖိုဒါထဲရှိ `font1.ttf` မှ `font6.ttf` ဖောင့်ဖိုင်များကိုပါ တစ်ပါတည်း ထည့်တင်နိုင်ပါသည်။
+2. Repository ၏ **Settings → Pages** တွင် **Branch** ကို `main` (`/ (root)`) ရွေးပြီး **Save** နှိပ်ပါ။
+3. ၁-၂ မိနစ်အတွင်း HTTPS လင့်ခ်ဖြင့် ဖုန်း/ကွန်ပျူတာ Browser မှ တိုက်ရိုက်အသုံးပြုနိုင်ပါမည်။

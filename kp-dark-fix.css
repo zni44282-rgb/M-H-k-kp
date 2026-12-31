@@ -1,0 +1,116 @@
+/* Dark Mode Text Contrast Fix
+ * Light Mode နှင့် မူရင်း UI Layout ကို လုံးဝမထိဘဲ Dark Mode တွင် စာသားမပျောက်စေရန် ပြင်ဆင်ချက်
+ */
+
+html[data-theme="dark"] #ayanamsaModal .ja-modal-box,
+html[data-theme="dark"] #aboutModal .ja-modal-box,
+html[data-theme="dark"] #noteModal .ja-modal-box {
+  background: #182226 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+html[data-theme="dark"] #ayanamsaModal h3,
+html[data-theme="dark"] #aboutModal h3,
+html[data-theme="dark"] #noteModal h3 {
+  color: #38bdf8 !important;
+}
+
+html[data-theme="dark"] #ayanamsaModal label,
+html[data-theme="dark"] #aboutModal p,
+html[data-theme="dark"] #aboutModal strong,
+html[data-theme="dark"] #noteModal label {
+  color: #e2e8f0 !important;
+}
+
+/* Ayanamsa Calculator အဖြေကွက်နှင့် ပိတ်မည်ခလုတ် */
+html[data-theme="dark"] #ayaResult {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+}
+
+html[data-theme="dark"] #ayaResult b,
+html[data-theme="dark"] #ayaResult strong,
+html[data-theme="dark"] #ayaResult span,
+html[data-theme="dark"] #ayaResult div {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #ayanamsaModal button[style*="#ccc"] {
+  background: #334155 !important;
+  color: #f8fafc !important;
+  border: 1px solid #475569 !important;
+}
+
+/* ဆက်သွယ်ရန် Popup */
+html[data-theme="dark"] #mhkContact > div {
+  background: #182226 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+/* မဟာဘုတ် Banner နှင့် ခေါင်းစဉ်များ */
+html[data-theme="dark"] #mb-summary-banner {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #38bdf8 !important;
+}
+
+html[data-theme="dark"] #pMahabote [style*="color:#155799"],
+html[data-theme="dark"] #pMahabote [style*="color: #155799"],
+html[data-theme="dark"] #pEphemeris [style*="var(--j-blue)"],
+html[data-theme="dark"] #pCentury [style*="var(--j-blue)"] {
+  color: #7dd3fc !important;
+}
+
+/* KP တိုင်ထောင် အဖြေကွက် နှင့် ဒသာ အချိန်စာသား */
+html[data-theme="dark"] #kpHoraryResult {
+  background: rgba(183, 28, 28, 0.24) !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #jyMainDashaBox span[style*="#475569"],
+html[data-theme="dark"] #kpJyotishWrap span[style*="#475569"] {
+  color: #cbd5e1 !important;
+}
+
+/* ဂြိုဟ်သွားပြက္ခဒိန် (#kpCal) Dark Mode */
+html[data-theme="dark"] #kpCal {
+  background: #141d20 !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] #kpCal header h2 {
+  color: #fbbf24 !important;
+}
+
+html[data-theme="dark"] #kpCal button,
+html[data-theme="dark"] #kpCal input {
+  background: #1e2a2f !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] #kcGrid div {
+  background: #1e2a2f !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] #kcGrid em {
+  color: #f87171 !important;
+}
+
+html[data-theme="dark"] #kpCal td,
+html[data-theme="dark"] #kpCal th {
+  background-color: #182226 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Modal နှင့် Picker များ စာသားထင်ရှားစေရန် */
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] .picker-menu,
+html[data-theme="dark"] .mv-menu-box {
+  color: #f1f5f9 !important;
+}
