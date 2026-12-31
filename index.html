@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" id="jyStatusBarColor" content="#15659c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KP Astrology">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>KP Astrology</title>
+<style id="_mhkBootCss">
+html,body{margin:0;padding:0;background:#0b1930;color:#fff;font-family:sans-serif}
+#_mhkLoad{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#153b6e,#0b1930 70%);gap:14px;text-align:center;padding:20px}
+#_mhkLoad img{width:86px;height:86px;border-radius:22px;border:2px solid #f3dc9b;box-shadow:0 0 24px rgba(236,72,153,.45)}
+#_mhkLoad b{font-size:20px;color:#f3dc9b;letter-spacing:.4px}
+#_mhkLoad span{font-size:13px;color:#cbd5e1}
+#_mhkLoad .mb{width:190px;height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+#_mhkLoad .mb i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#f472b6,#38bdf8);border-radius:6px;animation:_ml 1.1s ease-in-out infinite}
+@keyframes _ml{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
+</style>
+</head>
+<body>
+<div id="_mhkLoad">
+  <img src="icon-192.png" alt="MHK">
+  <b>KP Astrology</b>
+  <span id="_mhkStat">ဖွင့်နေပါသည်...</span>
+  <div class="mb"><i></i></div>
+</div>
+<script>
+(function(){
+  'use strict';
+  window.__mhkInstallEvt=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__mhkInstallEvt=e;});
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});
+  }
+  var _a=[3155645039,2198652765,334305269,605040707],
+      _b=[781888194,1678756998,1299240978,100736422];
+  function _r(x,k){return((x<<k)|(x>>>(32-k)))>>>0;}
+  function _dec(buf){
+    var u=new Uint8Array(buf);
+    if(u.length<24||u[0]!==77||u[1]!==72||u[2]!==75||u[3]!==49)throw new Error('E1');
+    var dv=new DataView(buf,4,16),
+        s0=((_a[0]^_b[0])^dv.getUint32(0,true))>>>0,
+        s1=((_a[1]^_b[1])^dv.getUint32(4,true))>>>0,
+        s2=((_a[2]^_b[2])^dv.getUint32(8,true))>>>0,
+        s3=((_a[3]^_b[3])^dv.getUint32(12,true))>>>0,
+        i,r,t;
+    for(i=0;i<16;i++){
+      r=Math.imul(_r(Math.imul(s1,5)>>>0,7),9)>>>0;
+      t=(s1<<9)>>>0;s2=(s2^s0)>>>0;s3=(s3^s1)>>>0;s1=(s1^s2)>>>0;s0=(s0^s3)>>>0;s2=(s2^t)>>>0;s3=_r(s3,11);
+    }
+    var n=u.length-20,o=new Uint8Array(n);
+    for(i=0;i<n;i+=4){
+      r=Math.imul(_r(Math.imul(s1,5)>>>0,7),9)>>>0;
+      t=(s1<<9)>>>0;s2=(s2^s0)>>>0;s3=(s3^s1)>>>0;s1=(s1^s2)>>>0;s0=(s0^s3)>>>0;s2=(s2^t)>>>0;s3=_r(s3,11);
+      o[i]=u[20+i]^(r&255);
+      if(i+1<n)o[i+1]=u[21+i]^((r>>>8)&255);
+      if(i+2<n)o[i+2]=u[22+i]^((r>>>16)&255);
+      if(i+3<n)o[i+3]=u[23+i]^((r>>>24)&255);
+    }
+    return o;
+  }
+  async function _gz(u8){
+    if(typeof DecompressionStream!=='function')throw new Error('Browser မပံ့ပိုးပါ (Chrome / Safari အသစ်သုံးပါ)');
+    var ds=new DecompressionStream('gzip');
+    var st=new Response(u8).body.pipeThrough(ds);
+    return await new Response(st).text();
+  }
+  function _css(t){var e=document.createElement('style');e.textContent=t;document.head.appendChild(e);}
+  function _js(t,id){var e=document.createElement('script');if(id)e.id=id;e.textContent=t;document.head.appendChild(e);}
+  function _fail(msg){
+    var s=document.getElementById('_mhkStat');
+    if(s)s.textContent=msg;
+  }
+  fetch('./app.bin',{cache:'default'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.arrayBuffer();
+  }).then(function(ab){
+    return _gz(_dec(ab));
+  }).then(function(txt){
+    var p=JSON.parse(txt);
+    var bs=document.getElementById('_mhkBootCss');
+    _css(p.css1);
+    _js(p.jsBridge);
+    _js(p.jsCore);
+    _js(p.jsTable);
+    _js('MHK(0)');
+    _js('MHK(1)','jyotishInstantTheme');
+    _js('MHK(2)');
+    document.body.innerHTML=p.body;
+    if(bs&&bs.parentNode)bs.parentNode.removeChild(bs);
+    var scripts=[].slice.call(document.body.querySelectorAll('script'));
+    for(var i=0;i<scripts.length;i++){
+      var old=scripts[i];
+      if(!old.parentNode)continue;
+      var ns=document.createElement('script');
+      for(var a=0;a<old.attributes.length;a++){
+        ns.setAttribute(old.attributes[a].name,old.attributes[a].value);
+      }
+      ns.textContent=old.textContent;
+      old.parentNode.replaceChild(ns,old);
+    }
+    _css(p.css2);
+    _js(p.jsPlaces);
+    _js(p.jsUi);
+    _js(p.jsCal);
+    _js(p.jsPwa);
+    try{
+      var ev1=new Event('DOMContentLoaded',{bubbles:true,cancelable:false});
+      document.dispatchEvent(ev1);
+      window.dispatchEvent(new Event('DOMContentLoaded'));
+      window.dispatchEvent(new Event('load'));
+    }catch(e){}
+  }).catch(function(err){
+    _fail('ဖွင့်၍ မရပါ: '+(err&&err.message?err.message:err)+' (ပထမအကြိမ် အင်တာနက်ဖွင့်ပြီး ဝင်ပါ)');
+  });
+})();
+</script>
+</body>
+</html>
